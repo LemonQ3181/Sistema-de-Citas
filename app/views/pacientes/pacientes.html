@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Pacientes</title>
+    <link rel="stylesheet" href="../../../../Sistema XD/public/css/styles.css">
+</head>
+<body>
+
+    <div class="contenedor_dashboard">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <img src="../../../../Sistema XD/public/img/logo.png" alt="logo de la clinica" class="logo-dashboard">
+            <h1>Dra. Julieth Quintero</h1>
+            <div class="navbar-menu">
+                <a href="../login/login.html">Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+        <a href="../dashboard/dashboard.html">Volver al Panel</a>
+            <h2>Módulo de Gestión de Pacientes</h2>
+            
+            <!-- SECCIÓN 1: Búsqueda Rápida -->
+            <div class="section-card">
+                <h3 class="section-title">Consultar Pacientes Registrados</h3>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Ingrese el número de cédula para buscar en el sistema:</p>
+                <div class="search-container">
+                    <input type="text" placeholder="Cédula" id="buscar_paciente">
+                    <button type="button" id="btn_buscar_paciente" class="btun" style="padding: 10px 20px;">🔎</button>
+                </div>
+
+                <div style="overflow-x: auto; margin-top: 1.5rem;">
+                    <table class="patient-table">
+                        <thead>
+                            <tr>
+                                <th>Cédula</th>
+                                <th>Nombre Completo</th>
+                                <th>Teléfono</th>
+                                <th>Tipo de Sangre</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla_pacientes_body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: Formulario Prominente para Registrar Nuevo Paciente -->
+            <div class="section-card">
+                <h3 class="section-title">Registrar Nuevo Paciente</h3>
+                <form action="../../../../Sistema XD/app/controllers/PacientesController.php" method="POST">
+                    <input type="hidden" name="accion" value="registrar_paciente">
+                    
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="cedula">Cédula / Documento</label>
+                            <input type="text" id="cedula" name="cedula" placeholder="Cédula o Documento" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="nombre_completo">Nombre Completo</label>
+                            <input type="text" id="nombre_completo" name="nombre_completo" placeholder="Nombre y Apellido" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="fecha_nacimiento">Fecha de Nacimiento</label>
+                            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="genero">Género</label>
+                            <select id="genero" name="genero" required>
+                                <option value="">Seleccione...</option>
+                                <option value="femenino">Femenino</option>
+                                <option value="masculino">Masculino</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="tipo_sangre">Tipo de Sangre</label>
+                            <select id="tipo_sangre" name="tipo_sangre" required>
+                                <option value="">Seleccione...</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="telefono">Número de Teléfono</label>
+                            <input type="text" id="telefono" name="telefono" placeholder="Número de teléfono" required>
+                        </div>
+
+                        <div class="input-group" style="grid-column: span 2;">
+                            <label for="direccion">Dirección de Habitación</label>
+                            <input type="text" id="direccion" name="direccion" placeholder="Dirección" required>
+                        </div>
+                    </div>
+
+                    <h4 class="subsection-title">Datos del Contacto de Emergencia</h4>
+                    
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="nombre_contacto">Nombre del Contacto</label>
+                            <input type="text" id="nombre_contacto" name="nombre_contacto" placeholder="Nombre y Apellido" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="parentesco">Parentesco</label>
+                            <input type="text" id="parentesco" name="parentesco" placeholder="Parentesco" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="telefono_contacto">Teléfono del Contacto</label>
+                            <input type="text" id="telefono_contacto" name="telefono_contacto" placeholder="Número de teléfono" required>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; text-align: center;">
+                        <button type="submit" class="btn" style="padding: 12px 30px; font-size: 1rem;">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function cargarPacientes(cedula = '') {
+            fetch(`../../../controllers/PacientesController.php?accion=buscar&cedula=${encodeURIComponent(cedula)}`)
+                .then(res => res.json())
+                .then(lista => {
+                    const tbody = document.getElementById('tabla_pacientes_body');
+                    if (!lista.length) {
+                        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No se encontraron pacientes.</td></tr>';
+                        return;
+                    }
+                    tbody.innerHTML = lista.map(p => `
+                        <tr>
+                            <td>${p.cedula}</td>
+                            <td>${p.nombre_completo}</td>
+                            <td>${p.telefono}</td>
+                            <td>${p.tipo_sangre}</td>
+                            <td>
+                                <a href="../pacientes/pacientes.html?id=${p.id}" class="btn-action btn-warning">🖍</a>
+                                <a href="../historiales/historiales.html?cedula=${encodeURIComponent(p.cedula)}" class="btn-action btn-info">📓</a>
+                            </td>
+                        </tr>
+                    `).join('');
+                });
+        }
+
+        document.getElementById('btn_buscar_paciente').addEventListener('click', () => {
+            cargarPacientes(document.getElementById('buscar_paciente').value);
+        });
+
+        cargarPacientes();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes del Sistema</title>
+    <link rel="stylesheet" href="../../../../Sistema XD/public/css/styles.css">
+    <script src="../../../../Sistema XD/public/javascript/reportes.js"></script>
+</head>
+<body>
+
+    <div class="contenedor_dashboard">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <img src="../../../../Sistema XD/public/img/logo.png" alt="logo de la clinica" class="logo-dashboard">
+            <h1>Dra. Julieth Quintero</h1>
+            <div class="navbar-menu">
+                <a href="../login/login.html">Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+        <a href="../dashboard/dashboard.html">Volver al Panel</a>
+            <h2>Generar Reportes</h2>
+            
+            <div class="form-container">
+                <div class="form-card">
+                    <form action="../../../../Sistema XD/app/controllers/ReportesController.php" method="POST">
+                        
+                        <h3 class="form-section-title">Parámetros del Reporte</h3>
+                        
+                        <div class="form-row">
+                            <div class="input-group full-width">
+                                <label for="tipo_reporte">Tipo de Información</label>
+                                <select id="tipo_reporte" name="tipo_reporte" required>
+                                    <option value="">Seleccione el tipo de reporte...</option>
+                                    <option value="pacientes_nuevos">Pacientes Nuevos Registrados</option>
+                                    <option value="citas_atendidas">Citas Atendidas por Especialidad</option>
+                                    <option value="citas_canceladas">Citas Canceladas o Inasistencias</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group full-width">
+                                <label for="periodo_reporte">Período del Reporte</label>
+                                <select id="periodo_reporte" name="periodo_reporte" required>
+                                    <option value="">Seleccione un período...</option>
+                                    <option value="24h">Últimas 24 horas</option>
+                                    <option value="semana_actual">Esta semana</option>
+                                    <option value="mes_actual">Este mes (Actual)</option>
+                                    <option value="3_meses">Últimos 3 meses</option>
+                                    <option value="6_meses">Últimos 6 meses</option>
+                                    <option value="1_ano">Último año</option>
+                                    <option value="personalizado">Rango personalizado...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Contenedor para fechas específicas al seleccionar Rango personalizado -->
+                        <div class="form-row" id="rango_personalizado" style="display: none; margin-top: 1rem;">
+                            <div class="input-group">
+                                <label for="fecha_inicio">Desde (Fecha de Inicio)</label>
+                                <input type="date" id="fecha_inicio" name="fecha_inicio">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="fecha_fin">Hasta (Fecha de Fin)</label>
+                                <input type="date" id="fecha_fin" name="fecha_fin">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group full-width">
+                                <label for="formato_exportacion">Formato de Exportación</label>
+                                <select id="formato_exportacion" name="formato_exportacion" required>
+                                    <option value="pdf">Documento PDF (.pdf)</option>
+                                    <option value="txt">Documento de Texto (.txt)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; text-align: center;">
+                            <button type="submit" class="btn">Generar y Descargar Reporte</button>
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

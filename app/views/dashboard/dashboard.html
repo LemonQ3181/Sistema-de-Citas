@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Principal</title>
+    <!-- Ruta a la carpeta de estilos -->
+    <link rel="stylesheet" href="../../../../Sistema XD/public/css/styles.css">
+</head>
+<body>
+
+    <div class="contenedor_dashboard">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <img src="../../../../Sistema XD/public/img/logo.png" alt="logo de la clinica" class="logo-dashboard">
+            <h1>Dra. Julieth Quintero</h1>
+            <div class="navbar-menu">
+                <a href="../login/login.html">Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <h2>Panel Principal</h2>
+            
+            <div class="grid-modules">
+                
+                <!-- Módulo 1: Administrar Personal -->
+                <div class="card-module">
+                    <div class="icon">👥</div>
+                    <h3>Personal</h3>
+                    <p>Gestionar asistentes y personal del consultorio.</p>
+                    <a href="../personal/personal.html" class="btn">Ver</a>
+                </div>
+
+                <!-- Módulo 2: Registrar Pacientes -->
+                <div class="card-module">
+                    <div class="icon">⚕️</div>
+                    <h3>Pacientes</h3>
+                    <p>Registrar pacientes y consultar datos personales.</p>
+                    <a href="../pacientes/pacientes.html" class="btn">Ver</a>
+                </div>
+
+                <!-- Módulo 3: Agendar Citas -->
+                <div class="card-module">
+                    <div class="icon">🗓️</div>
+                    <h3>Citas</h3>
+                    <p>Calendario y programación de consultas médicas.</p>
+                    <a href="../citas/citas.html" class="btn">Ver</a>
+                </div>
+
+                <!-- Módulo 4: Historial Médico -->
+                <div class="card-module">
+                    <div class="icon">📁</div>
+                    <h3>Historial Médico</h3>
+                    <p>Consultar diagnósticos, síntomas y tratamientos.</p>
+                    <a href="../historiales/historiales.html" class="btn">Ver</a>
+                </div>
+
+                <!-- Módulo 5: Reportes -->
+                <div class="card-module">
+                    <div class="icon">📊</div>
+                    <h3>Reportes del Sistema</h3>
+                    <p>Ver y revisar estadísticas del sistema</p>
+                    <a href="../reportes/reportes.html" class="btn">Ver</a>
+                </div>
+
+                <!-- Módulo 6: Documentación -->
+                <div class="card-module">
+                    <div class="icon">📄</div>
+                    <h3>Documentación</h3>
+                    <p>Crear y gestionar documentos médicos.</p>
+                    <a href="../documentos/documentos.html" class="btn">Ver</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

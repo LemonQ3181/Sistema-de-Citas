@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Dra. Julieth Quintero</title>
+    <link rel="stylesheet" href="../../../../Sistema XD/public/css/styles.css">
+    <script src="../../../../Sistema XD/public/Javascript/login.js"></script>
+</head>
+<body>
+    
+   <header class="encabezado-clinica">
+        <div class="logo">
+            <img src="../../../../Sistema XD/public/img/logo.png" alt="Logo">
+        </div>
+        <div class="texto_bienvenida">
+            <h1>Clínica Dra. Julieth Quintero</h1>
+            <p>Sistema de Gestión Integral de Citas e Historiales Médicos</p>
+        </div>
+    </header>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+
+            <!-- Redirección al panel principal -->
+            <form action="../../../../Sistema XD/app/controllers/AuthController.php" method="POST">
+                <div class="input-group">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" name="usuario" placeholder="Nombre de usuario" required>
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" name="password" placeholder="Ingrese su contraseña para poder entrar" required>
+                </div>
+                
+                <button type="submit" class="btn">Ingresar</button>
+            </form>
+            <div>
+            <p>Acceso restringido únicamente a personal autorizado.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

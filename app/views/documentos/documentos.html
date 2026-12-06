@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emisión de Documentos Médicos</title>
+    <link rel="stylesheet" href="../../../../Sistema XD/public/css/styles.css">
+    <script src="../../../../Sistema XD/public/javascript/crear_documentos.js"></script>
+</head>
+<body>
+
+    <div class="contenedor_dashboard">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <img src="../../../../Sistema XD/public/img/logo.png" alt="logo de la clinica" class="logo-dashboard">
+            <h1>Dra. Julieth Quintero</h1>
+            <div class="navbar-menu">
+                <a href="../login/login.html">Cerrar Sesión</a>
+            </div>
+        </nav>
+        
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="main-content">
+        <a href="../dashboard/dashboard.html">Volver al Panel</a>
+            <h2>Emisión de Documentos</h2>
+
+            <!-- SECCIÓN 1: FORMULARIO DE EMISIÓN DE DOCUMENTOS -->
+            <section id="emision" class="form-container">
+                <div class="form-card">
+                    <h3 class="form-section-title">Emisión de Reposos y Constancias Médicas</h3>
+                    
+                    <form action="../../../../Sistema XD/app/controllers/DocumentosController.php" method="POST">
+                        <!-- Búsqueda de Paciente -->
+                        <div class="form-row">
+                            <div class="input-group full width">
+                                <label for="buscar_paciente">Buscar Paciente (Cédula o Nombre):</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <input type="text" id="buscar_paciente" name="buscar_paciente" placeholder="Ej. V-20123456" required>
+                                    <button type="button" id="btn_buscar_doc_paciente" class="btn" style="width: auto; padding: 0.5rem 1rem;">Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Datos del Paciente Seleccionado -->
+                        <div class="info-register-box" id="info_paciente_box">
+                            <div class="info-header">
+                                <strong>Paciente Seleccionado:</strong>
+                            </div>
+                            <p id="doc_paciente_datos">Ingrese la cédula del paciente y presione Buscar.</p>
+                        </div>
+
+                        <h4 class="form-section-title">Configuración del Documento</h4>
+
+                        <div class="input-group full-width">
+                            <label for="tipo_documento">Tipo de Documento a Emitir:</label>
+                            <select id="tipo_documento" name="tipo_documento" required>
+                                <option value="reposo">Reposo Médico</option>
+                                <option value="constancia">Constancia Médica de Asistencia</option>
+                                <option value="informe">Informe Clínico / Imagenología</option>
+                                <option value="referencia">Referencia / Interconsulta</option>
+                            </select>
+                        </div>
+
+                        <!-- CAMPOS DINÁMICOS PARA REPOSO / DOCUMENTO -->
+                        <div class="input-group full-width">
+                            <label for="diagnostico">Diagnóstico / Motivo:</label>
+                            <textarea id="diagnostico" name="diagnostico" rows="3" placeholder="Ingrese el diagnóstico o código CIE..." required></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="dias_reposo">Días de Reposo Otorgados:</label>
+                                <input type="number" id="dias_reposo" name="dias_reposo" min="1" max="90" value="3">
+                            </div>
+                            <div class="input-group">
+                                <label for="fecha_inicio">Fecha de Inicio:</label>
+                                <input type="date" id="fecha_inicio" name="fecha_inicio">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="fecha_fin">Fecha de Culminación:</label>
+                                <input type="date" id="fecha_fin" name="fecha_fin">
+                            </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label for="observaciones">Observaciones / Indicaciones Adicionales:</label>
+                            <textarea id="observaciones" name="observaciones" rows="3" placeholder="Cumplir tratamiento médico indicado..."></textarea>
+                        </div>
+
+                        <!-- ACCIONES -->
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button type="submit" class="btn">Generar y Guardar Documento</button>
+                            <button type="reset" class="btn" style="background-color: #718096;">Limpiar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

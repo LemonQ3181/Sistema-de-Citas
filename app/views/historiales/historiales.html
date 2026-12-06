@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historiales Médicos</title>
+    <!-- Ruta correcta hacia la carpeta styles -->
+    <link rel="stylesheet" href="../../../../Sistema XD/public/css/styles.css">
+</head>
+<body>
+
+    <div class="contenedor_dashboard">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <img src="../../../../Sistema XD/public/img/logo.png" alt="logo de la clinica" class="logo-dashboard">
+            <h1>Dra. Julieth Quintero</h1>
+            <div class="navbar-menu">
+                <a href="../login/login.html">Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+        <a href="../dashboard/dashboard.html">Volver al Panel</a>
+            <h2>Módulo de Historial Médico</h2>
+
+            <!-- SECCIÓN 1: Búsqueda del Paciente -->
+            <div class="section-card">
+                <h3 class="section-title">Buscar Expediente del Paciente</h3>
+                <div class="search-container">
+                    <input type="text" placeholder="Ingresar cédula o nombre del paciente" id="buscar_historial">
+                    <button type="button" class="btun" style="padding: 10px 20px;">Buscar</button>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 2: Información General y Antecedentes -->
+            <div class="section-card">
+                <div class="section-title">
+                    <span>Expediente Clínico: Carlos Mendoza</span>
+                    <small style="font-size: 0.9rem; color: #64748b;">Cédula: V-15234890</small>
+                </div>
+<!-- Alerta visible si el paciente tiene alergias -->
+                <!-- Alerta visible si el paciente tiene alergias -->
+                <div class="alert-box">
+                    <strong>⚠️ Alertas Médicas / Alergias:</strong> Alérgico a la Penicilina.
+                </div>
+
+                <div class="patient-summary-grid">
+                    <div class="summary-item">
+                        <label>Edad / Género</label>
+                        <span>38 años / Masculino</span>
+                    </div>
+                    <div class="summary-item">
+                        <label>Tipo de Sangre</label>
+                        <span>O+</span>
+                    </div>
+                    <div class="summary-item">
+                        <label>Enfermedades Crónicas</label>
+                        <span>Hipertensión Arterial Controlada</span>
+                    </div>
+                    <div class="summary-item">
+                        <label>Antecedentes Familiares</label>
+                        <span>Madre con Diabetes Tipo II</span>
+                    </div>
+                    <div class="summary-item">
+                        <label>Hábitos</label>
+                        <span>No fumador / Alcohol ocasional</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: Formulario para Agregar Nueva Evolución Médica + Carga de Archivos -->
+            <div class="section-card">
+                <h3 class="section-title">+ Registrar Nueva Evolución / Estudio</h3>
+                <form action="../historiales/historiales.html" enctype="multipart/form-data">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="fecha_consulta">Fecha de Consulta</label>
+                            <input type="date" id="fecha_consulta" value="2026-10-15" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="servicio_area">Área / Servicio Atendido</label>
+                            <select id="servicio_area" required>
+                                <option value="">Seleccione el servicio...</option>
+                                <option value="medicina_general">Medicina General</option>
+                                <option value="plasma_rico_plaquetas">Plasma Rico en Plaquetas (PRP)</option>
+                                <option value="ecografia">Ecografía</option>
+                                <option value="estetica">Estética</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group" style="margin-bottom: 1rem;">
+                        <label for="motivo_consulta">Motivo de Consulta y Síntomas</label>
+                        <textarea id="motivo_consulta" rows="2" placeholder="Describa la razón de la visita..." required style="resize: vertical;"></textarea>
+                    </div>
+
+                    <div class="input-group" style="margin-bottom: 1rem;">
+                        <label for="diagnostico">Diagnóstico / Evaluación Médica</label>
+                        <textarea id="diagnostico" rows="3" placeholder="Diagnóstico, notas del procedimiento o hallazgos ecográficos..." required style="resize: vertical;"></textarea>
+                    </div>
+
+                    <div class="input-group" style="margin-bottom: 1rem;">
+                        <label for="tratamiento_plan">Plan de Tratamiento / Prescripción</label>
+                        <textarea id="tratamiento_plan" rows="3" placeholder="Medicamentos, indicaciones post-procedimiento o tratamiento..." style="resize: vertical;"></textarea>
+                    </div>
+
+                    <!-- CAMPO NUEVO: Anexar Documentos (PDF, Ecografías, Exámenes) -->
+                    <div class="input-group" style="margin-bottom: 1.5rem;">
+                        <label for="adjuntos">Anexar Documentos / Ecografías / Exámenes (PDF o Imagen)</label>
+                        <input type="file" id="adjuntos" multiple accept="image/*,.pdf" style="padding: 6px;">
+                        <small style="color: #64748b;">Puede seleccionar imágenes de ecografía, informes o exámenes de laboratorio en PDF.</small>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn" style="padding: 12px 30px; font-size: 1rem;">Guardar Registro en Historial</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- SECCIÓN 4: Historial Cronológico con Documentos Anexados -->
+            <div class="section-card">
+                <h3 class="section-title">Evolución Histórica de Consultas</h3>
+
+                <!-- Entrada con Ecografía y Documentos Anexados -->
+                <div class="timeline-entry">
+                    <div class="timeline-header">
+                        <strong>Fecha: 15/10/2026</strong>
+                        <span class="badge-service" style="background-color: #fef3c7; color: #92400e;">Ecografía</span>
+                    </div>
+                    <p><strong>Motivo:</strong> Ecografía abdominal de rutina.</p>
+                    <p><strong>Hallazgos / Diagnóstico:</strong> Órganos abdominales sin alteraciones morfologicas aparentes. Vesícula biliar de paredes finas.</p>
+                    <p><strong>Indicaciones:</strong> Control anual.</p>
+
+                    <!-- Lista de adjuntos visibles -->
+                    <div class="attachment-list">
+                        <span style="font-size: 0.85rem; color: #64748b; font-weight: 600; width: 100%;">Archivos Anexados:</span>
+                        <a href="#" class="attachment-chip">📄 Informe_Ecografia.pdf</a>
+                        <a href="#" class="attachment-chip">🖼️ Captura_Ecografica_1.jpg</a>
+                    </div>
+                </div>
+
+                <!-- Entrada 2 -->
+                <div class="timeline-entry">
+                    <div class="timeline-header">
+                        <strong>Fecha: 10/10/2026</strong>
+                        <span class="badge-service">Plasma Rico en Plaquetas (PRP)</span>
+                    </div>
+                    <p><strong>Motivo:</strong> Sesión programada de rejuvenecimiento facial.</p>
+                    <p><strong>Evaluación / Procedimiento:</strong> Aplicación exitosa de PRP sin complicaciones.</p>
+                    <p><strong>Indicaciones:</strong> Evitar exposición solar directa por 48 horas.</p>
+                </div>
+
+                <!-- ESTADO ALTERNATIVO: Si el paciente es nuevo y NO tiene historial registrado previamente -->
+                
+                <div class="empty-state">
+                    <h4>Sin registros médicos anteriores</h4>
+                    <p>Este paciente fue registrado en el sistema pero aún no cuenta con consultas o evoluciones médicas cargadas. Utilice el formulario superior para crear la primera entrada.</p>
+                </div> 
+
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

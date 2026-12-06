@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Editar Personal</title>
+    <link rel="stylesheet" href="../../../../Sistema XD/public/css/styles.css">
+    <script src="../../../../Sistema XD/public/javascript/editar_personal.js"></script>
+</head>
+<body>
+
+    <div class="contenedor_dashboard">
+        <!-- Barra de Navegación -->
+        <nav class="navbar">
+            <img src="../../../../Sistema XD/public/img/logo.png" alt="logo de la clinica" class="logo-dashboard">
+            <h1>Dra. Julieth Quintero</h1>
+            <div class="navbar-menu">
+                <a href="../dashboard/dashboard.html">Volver al Panel</a>
+                <a href="../login/login.html">Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <h2>Editar Datos de Personal</h2>
+            
+            <div class="form-container">
+                <div class="form-card">
+                    <!-- Acción del formulario conectada al controlador -->
+                    <form action="../../../../Sistema XD/app/controllers/PersonalController.php" method="POST">
+                        <input type="hidden" name="accion" value="actualizar_personal">
+                        <input type="hidden" name="id" id="personal_id">
+                        
+                        <h3 class="form-section-title">Modificar Información del Usuario</h3>
+                        
+                        <!-- Fila 1: Nombre y Rol -->
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="nombre">Nombre Completo</label>
+                                <input type="text" id="nombre" name="nombre" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="rol">Rol</label>
+                                <select id="rol" name="rol" required>
+                                    <option value="admin">Administrador</option>
+                                    <option value="operador">Operador</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Fila 2: Usuario y Estado del Acceso -->
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="usuario">Nombre de Usuario</label>
+                                <input type="text" id="usuario" name="usuario" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="estado">Estado de la Cuenta</label>
+                                <select id="estado" name="estado" required>
+                                    <option value="activo">Activo (Permite acceso al sistema)</option>
+                                    <option value="inactivo">Inactivo (Desactivado / Acceso bloqueado)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Fila 3: Contraseñas (Opcional en edición) -->
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="password">Nueva Contraseña <small style="color: #64748b; font-weight: normal;">(Opcional)</small></label>
+                                <input type="password" id="password" name="password" placeholder="Dejar en blanco para mantener la actual">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="confirm_password">Confirmar Nueva Contraseña</label>
+                                <input type="password" id="confirm_password" name="confirm_password" placeholder="Repetir nueva contraseña">
+                            </div>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div style="margin-top: 2rem; display: flex; justify-content: center; gap: 1rem;">
+                            <a href="../personal/personal.html" class="btn" style="background-color: #64748b; text-decoration: none; text-align: center;">Cancelar</a>
+                            <button type="submit" class="btn">Guardar Cambios</button>
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

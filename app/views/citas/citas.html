@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Citas</title>
+    <link rel="stylesheet" href="../../../../Sistema XD/public/css/styles.css">
+    <style>
+        .section-card { background: #ffffff; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .section-title { font-size: 1.3rem; color: #1e293b; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid #f1f5f9; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+        .input-group { display: flex; flex-direction: column; gap: 0.4rem; }
+        .input-group label { font-weight: 500; color: #475569; font-size: 0.95rem; }
+        .input-group input, .input-group select, .input-group textarea { padding: 10px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 0.95rem; width: 100%; }
+        .appointments-table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem; }
+        .appointments-table th, .appointments-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
+        .appointments-table th { background-color: #f8fafc; color: #475569; font-weight: 600; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; font-weight: 500; }
+        .badge.scheduled { background-color: #e0f2fe; color: #0369a1; }
+        .badge.cancelled { background-color: #fee2e2; color: #991b1b; }
+        .btn-action { padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem; margin-right: 5px; text-decoration: none; display: inline-block; }
+        .btn-warning { background-color: #f59e0b; color: white; }
+        .btn-danger { background-color: #ef4444; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor_dashboard">
+        <nav class="navbar">
+            <img src="../../../../Sistema XD/public/img/logo.png" alt="logo de la clinica" class="logo-dashboard">
+            <h1>Dra. Julieth Quintero</h1>
+            <div class="navbar-menu">
+                <a href="../login/login.html">Cerrar Sesión</a>
+            </div>
+        </nav>
+
+        <main class="main-content">
+        <a href="../dashboard/dashboard.html">Volver al Panel</a>
+            <h2>Gestión de Citas Médicas</h2>
+            
+            <div class="section-card">
+                <h3 class="section-title">Citas Programadas Recientes</h3>
+                <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 0.5rem;">Consulte, marque como atendida o cancele los turnos asignados:</p>
+                
+                <div style="overflow-x: auto;">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha y Hora</th>
+                                <th>Paciente (Cédula)</th>
+                                <th>Área / Servicio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla_citas_body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h3 class="section-title">Agendar Nueva Cita</h3>
+                <form action="../../../../Sistema XD/app/controllers/CitasController.php" method="POST">
+                    <input type="hidden" name="accion" value="agendar_cita">
+                    
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="cedula_paciente">Cédula del Paciente</label>
+                            <input type="text" id="cedula_paciente" name="cedula_paciente" placeholder="Ingresar cédula del paciente" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="area_medica">Área</label>
+                            <select id="area_medica" name="area_medica" required>
+                                <option value="">Seleccione el área a consultar...</option>
+                                <option value="medicina_general">Medicina General</option>
+                                <option value="plasma_rico_plaquetas">Plasma Rico en Plaquetas (PRP)</option>
+                                <option value="ecografia">Ecografía</option>
+                                <option value="estetica">Estética</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="fecha">Fecha de la Cita</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="hora">Hora de la Cita</label>
+                            <input type="time" id="hora" name="hora" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group" style="margin-bottom: 1.5rem;">
+                        <label for="motivo">Motivo de la Consulta / Detalles</label>
+                        <textarea id="motivo" name="motivo" rows="3" placeholder="Describa brevemente los síntomas o especificaciones de la cita..." style="resize: vertical;"></textarea>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn" style="padding: 12px 30px; font-size: 1rem;">Guardar Cita</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const areasNombres = {
+            medicina_general: 'Medicina General',
+            plasma_rico_plaquetas: 'Plasma Rico en Plaquetas (PRP)',
+            ecografia: 'Ecografía',
+            estetica: 'Estética'
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('error') === 'paciente_no_existe') {
+            alert('Error: La cédula ingresada no pertenece a ningún paciente registrado.');
+        }
+
+        fetch('../../../controllers/CitasController.php?accion=listar')
+            .then(res => res.json())
+            .then(lista => {
+                const tbody = document.getElementById('tabla_citas_body');
+                if (!lista.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">No hay citas registradas.</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = lista.map(c => {
+                    const badgeClass = c.estado === 'Cancelada' ? 'cancelled' : 'scheduled';
+                    return `
+                        <tr>
+                            <td>${c.fecha} - ${c.hora.slice(0,5)}</td>
+                            <td>${c.nombre_completo} (${c.cedula})</td>
+                            <td>${areasNombres[c.area_medica] || c.area_medica}</td>
+                            <td><span class="badge ${badgeClass}">${c.estado}</span></td>
+                            <td>
+                                <form action="../../../controllers/CitasController.php" method="POST" style="display:inline;">
+                                    <input type="hidden" name="accion" value="cambiar_estado">
+                                    <input type="hidden" name="id" value="${c.id}">
+                                    <input type="hidden" name="estado" value="Atendida">
+                                    <button type="submit" class="btn-action" style="background-color:#10b981;color:white;" title="Marcar Atendida">✅</button>
+                                </form>
+                                <form action="../../../controllers/CitasController.php" method="POST" style="display:inline;">
+                                    <input type="hidden" name="accion" value="cambiar_estado">
+                                    <input type="hidden" name="id" value="${c.id}">
+                                    <input type="hidden" name="estado" value="Cancelada">
+                                    <button type="submit" class="btn-action btn-danger" title="Cancelar Cita">❌</button>
+                                </form>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            });
+    </script>
+
+</body>
+</html>

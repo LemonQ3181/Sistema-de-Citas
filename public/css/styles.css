@@ -1,0 +1,813 @@
+/* styles/styles.css (CÓDIGO COMPLETO Y UNIFICADO) */
+
+/* 1. Registramos la tipografía normal */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/Montserrat-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* 2. Registramos la tipografía en negrita para los títulos */
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../fonts/Montserrat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+
+:root {
+    --primary-blue: #2B6CB0;
+    --light-blue: #EBF8FF;
+    --teal: #1bad64;
+    --dark-gray: #2D3748;
+    --white: #FFFFFF;
+    --border: #CBD5E0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif !important;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eef6ff 0%, #dfeeff 100%);
+    color: var(--dark-gray);
+}
+
+/* Estilos para el bloque del encabezado principal */
+.encabezado-clinica {
+  display: flex;
+  flex-direction: row;         /* Coloca el contenedor del logo al lado del contenedor de texto */
+  justify-content: center;     /* Centra todo el encabezado horizontalmente en la página */
+  align-items: center;         /* Alinea verticalmente el logo con el texto para que estén al mismo nivel */
+  gap: 25px;                   /* Espacio de separación limpio y formal entre el logo y el texto */
+  width: 100%;                 /* Ocupa el ancho completo para permitir el centrado exacto */
+  margin-top: 50px;            /* Separa el encabezado del borde superior del navegador */
+  margin-bottom: 0.2px;         /* Separa el encabezado del formulario de login */
+}
+
+/* Control sobre la caja que contiene la imagen */
+.logo img {
+  width: 90px;                 /* Ajusta el tamaño del logo para que mantenga proporción médica */
+  height: auto;
+  display: block;
+}
+
+/* Control sobre el bloque de texto */
+.texto_bienvenida {
+  display: flex;
+  flex-direction: column;      /* Apila el título arriba y el subtítulo abajo */
+  gap: 5px;                    /* Espacio pequeño y ordenado entre las dos líneas de texto */
+  text-align: left;            /* Mantiene el texto alineado limpiamente a la izquierda */
+}
+
+/* Opcional: Ajustes tipográficos para un acabado formal e institucional */
+.texto_bienvenida h1 {
+  font-family: 'Segoe UI', Roboto, sans-serif; /* Fuentes limpias sans-serif recomendadas */
+  margin: 0;
+  font-size: 24px;
+  color: #1e3a8a;              /* Un tono azul oscuro corporativo/médico */
+}
+
+.texto_bienvenida p {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  font-size: 15px;
+  color: #4b5563;              /* Gris suave para el texto secundario */
+}
+
+
+/* =========================================
+   1. PANTALLA DE LOGIN
+   ========================================= */
+
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 76vh;
+    padding: 20px;
+}
+
+.login-card {
+    background-color:#d6ebf8;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.25);
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    border-top: 2px solid var(--primary-blue);
+}
+
+.login-card h2 {
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.login-card p {
+    font-size: 0.9rem;
+    color: #718096;
+    margin-bottom: 1.5rem;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+/* Pestaña informativa en el Login */
+.info-register-box {
+    background-color: #EBF8FF;
+    border: 1px solid #BEE3F8;
+    border-left: 4px solid var(--primary-blue);
+    padding: 0.85rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+}
+
+.info-header strong {
+    color: var(--primary-blue);
+    font-size: 0.9rem;
+}
+
+.info-register-box p {
+    color: #2C5282;
+    font-size: 0.82rem;
+    line-height: 1.3;
+    margin-bottom: 0;
+}
+
+.info-link {
+    color: var(--primary-blue);
+    font-weight: bold;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.info-link:hover {
+    color: #1A365D;
+}
+
+.btn {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background 0.3s;
+    text-decoration: none; 
+    display: inline-block;
+    text-align: center;
+}
+.btun {
+        background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    width: 10%;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background 0.3s;
+    text-decoration: none; 
+    display: inline-block;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: #2C5282;
+}
+
+/* =========================================
+   2. PANTALLA PRINCIPAL (DASHBOARD)
+   ========================================= */
+.contenedor_dashboard {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.navbar {
+    background-color: var(--primary-blue);
+    color: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.logo-dashboard{
+    width: 100px;
+    height: 100px;
+
+}
+
+.navbar h1 {
+    font-size: 1.5rem;
+    margin-left: 12rem;
+}
+
+.navbar-menu a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    font-weight: 500;
+    align-items: center;
+}
+
+.navbar-menu a:hover {
+    text-decoration: underline;
+}
+
+.main-content {
+    padding: 2rem;
+    flex-grow: 0;
+}
+
+/* Títulos principales centrados */
+.main-content h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--dark-gray);
+}
+
+/* Cuadrícula de los módulos */
+.grid-modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-module {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--teal);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-module:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.card-module .icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.card-module h3 {
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.card-module p {
+    color: #4A5568;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+/* =========================================
+   3. FORMULARIOS DE LOS MÓDULOS
+   ========================================= */
+/* Centrado del contenedor del formulario */
+.form-container {
+    display: flex;
+    justify-content: center;
+}
+
+.form-card {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 800px;
+    border-top: 5px solid var(--primary-blue);
+}
+
+/* Subtítulos de secciones del formulario centrados */
+.form-section-title {
+    text-align: center;
+    color: var(--primary-blue);
+    font-size: 1.05rem;
+    margin: 1.5rem 0 1rem 0;
+    padding-bottom: 0.3rem;
+    border-bottom: 2px solid var(--light-blue);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.input-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+    color:#2a0f0f
+}
+
+.input-group label {
+    color:#fc8701;
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.input-group input, 
+select,
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+    background-color: var(--white);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--dark-gray);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.input-group input:focus, 
+select:focus,
+textarea:focus {
+    border-color: var(--primary-blue);
+}
+
+/* Para que un campo ocupe toda la fila si es necesario */
+.input-group.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   4. RESUMEN DE CITAS DEL DÍA (DASHBOARD)
+   ========================================= */
+.today-section {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid var(--primary-blue);
+}
+
+.today-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.today-header h3 {
+    color: var(--primary-blue);
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+
+.today-date {
+    font-size: 0.85rem;
+    color: #718096;
+}
+
+.status-badge-count {
+    background-color: #EBF8FF;
+    color: var(--primary-blue);
+    font-weight: bold;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    border: 1px solid #BEE3F8;
+}
+
+.today-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.appointment-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--light-blue);
+    padding: 0.85rem 1.2rem;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-blue);
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.appointment-time {
+    font-weight: bold;
+    color: var(--primary-blue);
+    min-width: 80px;
+    font-size: 0.95rem;
+}
+
+.appointment-info {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.appointment-info strong {
+    color: var(--dark-gray);
+    font-size: 0.95rem;
+}
+
+.appointment-info span {
+    font-size: 0.82rem;
+    color: #4A5568;
+}
+
+.badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.badge-waiting {
+    background-color: #FEFCBF;
+    color: #744210;
+}
+
+.badge-pending {
+    background-color: #E2E8F0;
+    color: #4A5568;
+}
+
+.btn-sm {
+    background-color: var(--teal);
+    color: var(--white);
+    padding: 0.45rem 0.9rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.btn-sm:hover {
+    background-color: #2C7A7B;
+}
+
+.section-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}    
+
+.search-container {
+    display: flex;
+    gap: 1rem;
+}        
+
+.search-container input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 1rem;
+}        
+
+.patient-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    background-color: #f8fafc;
+    padding: 1.2rem;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 1rem;
+}
+
+.summary-item label {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+    display: block;
+    text-transform: uppercase;
+}
+
+.summary-item span {
+    font-size: 1rem;
+    color: #0f172a;
+    font-weight: 500;
+}
+
+.alert-box {
+    background-color: #fef2f2;
+    border-left: 4px solid #ef4444;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    color: #991b1b;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    color: #64748b;
+    margin-top: 1rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}        
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-group label {
+    font-weight: 500;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.input-group input, .input-group select, .input-group textarea {
+    padding: 10px;
+    border: 1px solid #e1d7cb;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+        /* Estilos de la Línea de Tiempo de Consultas */
+.timeline-entry {
+    border-left: 3px solid #3b82f6;
+    padding-left: 1.2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.timeline-entry::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: #3b82f6;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.badge-service {
+    background-color: #e0f2fe;
+    color: #0369a1;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.attachment-list {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px dashed #cbd5e1;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.attachment-chip {
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    color: #334155;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+          /* Estilos adicionales específicos para la tabla de gestión */
+.table-container {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+}
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+.staff-table th, .staff-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+.staff-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+.badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+.badge.active {
+    background-color: #dcfce7;
+    color: #166534;
+}
+.badge.inactive {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+.btn-action {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-right: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+.btn-warning {
+    background-color: #f59e0b;
+    color: white;
+}
+.btn-danger {
+    background-color: #ef4444;
+    color: white;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}    
+        /* Estilos específicos para la vista rediseñada de pacientes */
+.section-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.search-container {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.section-title {
+    font-size: 1.3rem;
+    color: #1e293b;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-group label {
+    font-weight: 500;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.input-group input, .input-group select {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    width: 100%;
+}
+
+.subsection-title {
+    font-size: 1.1rem;
+    color: #334155;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.patient-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    margin-top: 1rem;
+}
+
+.patient-table th, .patient-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.95rem;
+}
+
+.patient-table th {
+    background-color: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+}
+
+.btn-action {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-right: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-info {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-warning {
+    background-color: #f59e0b;
+    color: white;
+}
